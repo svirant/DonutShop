@@ -1,19 +1,19 @@
 {
-  "tag": "v0.8.9",
-  "name": "DonutShop v0.8.9",
-  "published_at": "2026-11-27T21:01:04Z",
-  "html_url": "https://github.com/svirant/DonutShop/releases/tag/v0.8.9",
-  "body": "**TV Control**\r\n- Currently supports LG webOS TVs over the Network.\r\n- Power On supported by Wake On LAN packet sent when MAC Address provided.\r\n  - On your LG TV, Enable: Settings → All Settings → Connection → Mobile Connection Management → TV On With Mobile → Turn On via Wi-Fi. \r\n  - Also Enable \"Quick Start+\" for faster network wake-up.\r\n  - Power On / Wake On LAN may not work depending on your home network setup.\r\n- Basic remote controls such as d-pad, input selection, volume control, home, settings.\r\n- When enabled, shows up in the upper right top bar with a \"TV\" button.\r\n- Sony Bravia support pending... \r\n\r\n**Automation**\r\n- With TV Control you can fully utilize the \"On detected Profile Change...\" setting to:\r\n  - Wake RetroTink\r\n  - Power On TV with option to change HDMI input on TV\r\n  - Do Both",
+  "tag": "v0.8.10",
+  "name": "DonutShop v0.8.10",
+  "published_at": "2026-11-29T03:05:36Z",
+  "html_url": "https://github.com/svirant/DonutShop/releases/tag/v0.8.10",
+  "body": "**sd2snes+ Link**\r\n- gameID based profiles now supported.\r\n- Use a \"gameID Consoles\" Address of: ```http://IP-ADDRESS/gameid```\r\n- gameID entries in \"gameDB\" consist of the rom filename without the path or extension.\r\n  - example: `Super Mario World (USA)`\r\n  - clicking \"+\" to add an entry will auto-populate the gameID field from an active game.\r\n- Thanks to @robertofelix and @ludufre\r\n- Project Page: https://sd2snes.ludufre.com/link/",
   "prerelease": false,
   "full": {
-    "name": "DonutShop_v0.8.9_full.bin",
-    "size": 2130816,
-    "sha256": "2ee219c8411bc3d85abb25d6c10c002de8f3208304ee74448f411ab73571c368"
+    "name": "DonutShop_v0.8.10_full.bin",
+    "size": 2134128,
+    "sha256": "9de506e5c0112a5c944b37276a28c61f4d3b3b0985e724751b7f683c4b587030"
   },
   "xiao_full": {
-    "name": "DonutShop_v0.8.9_XIAO_full.bin",
-    "size": 2129040,
-    "sha256": "168e6d3c3d9c0c2468d0a6b29ecb588aad7d810ee83de92ba598de27cc1c0801"
+    "name": "DonutShop_v0.8.10_XIAO_full.bin",
+    "size": 2132288,
+    "sha256": "6da1b7fb1be903c0bd12faabe04db17a70e2f2d9b3025c5b13f89cd77624737f"
   },
   "recovery": {
     "name": "nora_recovery.bin",
