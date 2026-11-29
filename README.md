@@ -129,32 +129,19 @@ Match on Product Description, Vendor Name, which most HDMI consoles currently ha
 
 ## TV Control
 
-<table>
-  <tr>
-    <td width="65%" valign="top">
-      <ul>
-        <li>Currently supports LG webOS TVs over the Network.</li>
-        <li>Power On supported by Wake On LAN packet sent when MAC Address provided.
-          <ul>
-            <li>On your LG TV, Enable: Settings → All Settings → Connection → Mobile Connection Management → TV On With Mobile → Turn On via Wi-Fi.</li>
-            <li>Also Enable "Quick Start+" for faster network wake-up.</li>
-            <li>Power On / Wake On LAN may not work depending on your home network setup.</li>
-          </ul>
-        </li>
-        <li>Basic remote controls such as d-pad, input selection, volume control, home, settings.
-          <ul>
-            <li>Keyboard navigation supported.</li>
-          </ul>
-        </li>
-        <li>When enabled in "Settings" → "Options", a "TV" button appears in the upper right top bar.</li>
-        <li>Sony Bravia support pending...</li>
-      </ul>
-    </td>
-    <td width="35%" valign="top">
-      <img src="images/17.JPG" width="70%" alt="TV Control">
-    </td>
-  </tr>
-</table>
+<img src="images/17.JPG" align="right" width="35%" alt="TV Control">
+
+- Currently supports LG webOS TVs over the Network.
+- Power On supported by Wake On LAN packet sent when MAC Address provided.
+  - On your LG TV, Enable: Settings → All Settings → Connection → Mobile Connection Management → TV On With Mobile → Turn On via Wi-Fi.
+  - Also Enable "Quick Start+" for faster network wake-up.
+  - Power On / Wake On LAN may not work depending on your home network setup.
+- Basic remote controls such as d-pad, input selection, volume control, home, settings.
+  - Keyboard navigation supported.
+- When enabled in "Settings" → "Options", a "TV" button appears in the upper right top bar.
+- Sony Bravia support pending...
+
+<br clear="all">
 
 
 ## LED activity
