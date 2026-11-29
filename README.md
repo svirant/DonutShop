@@ -43,6 +43,7 @@ Base URL: http://donutshop.local
       - Edit & Save .txt files in-browser for immediate changes to various features that use .txt files.
     - RetroTink "kitchen sink" Diagnostics page
     - Profile Automation using gameID or HDMI metadata
+    - TV Control with LG webOS TVs
 
 <br>
 
@@ -100,6 +101,7 @@ Base URL: http://donutshop.local
 |All RetroGEMs | yes | |
 | MemCardPro 2 | yes, for GameCube, PS1, & PS2 | see notes below |
 | MiSTer FPGA | yes | see notes below |
+| sd2snes+ Link (FXPAK PRO) | yes, confirmed first hand | see notes below |
 
 - MemCardPro gameID detection now also supports **WebUI v2** mode.
    - Use a "gameID Consoles" Address of:
@@ -110,12 +112,49 @@ Base URL: http://donutshop.local
   - Supports Cores by using the core name: ex: "MegaDrive" and/or Games by using Core name and game file name with a | inbetween: ex: "MegaDrive|Streets of Rage 2 (USA)"
   - You do not have to use the exact name as long as it contains enough characters to match.
   - Recommend turning off "Auto Load DV1" if using HDMI DV1 for the time being or else it will override. A RetroTink bug fix will soon allow both to work together.
+- sd2snes+ Link (FXPAK PRO) is supported in gameID Consoles.
+  - Use a "gameID Consoles" Address of: ```http://IP-ADDRESS/gameid```
+  - gameID entries in "gameDB" consist of the rom filename without the path or extension.
+    - example: `Super Mario World (USA)`
+    - clicking "+" to add an entry will auto-populate the gameID field from an active game.
+  - Tested with sd2snes+ Link firmware 0.40 and FXPAK PRO firmware 3.0b37.
+  
 
 ## HDMI Info Profiles
 
 Load any "HDMI Input" profile based on HDMI SPD/VSIF metadata.
 Match on Product Description, Vendor Name, which most HDMI consoles currently have, or Game ID with MakeMHz XboxHD+ and Pixel-FX mods.
 <p align="left"><img src="./images/15.JPG" width="850" alt=""></p>
+
+
+## TV Control
+
+<table>
+  <tr>
+    <td width="65%" valign="top">
+      <ul>
+        <li>Currently supports LG webOS TVs over the Network.</li>
+        <li>Power On supported by Wake On LAN packet sent when MAC Address provided.
+          <ul>
+            <li>On your LG TV, Enable: Settings → All Settings → Connection → Mobile Connection Management → TV On With Mobile → Turn On via Wi-Fi.</li>
+            <li>Also Enable "Quick Start+" for faster network wake-up.</li>
+            <li>Power On / Wake On LAN may not work depending on your home network setup.</li>
+          </ul>
+        </li>
+        <li>Basic remote controls such as d-pad, input selection, volume control, home, settings.
+          <ul>
+            <li>Keyboard navigation supported.</li>
+          </ul>
+        </li>
+        <li>When enabled in "Settings" → "Options", a "TV" button appears in the upper right top bar.</li>
+        <li>Sony Bravia support pending...</li>
+      </ul>
+    </td>
+    <td width="35%" valign="top">
+      <img src="images/17.JPG" width="70%" alt="TV Control">
+    </td>
+  </tr>
+</table>
 
 
 ## LED activity
