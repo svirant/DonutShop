@@ -1,19 +1,19 @@
 {
-  "tag": "v0.8.10",
-  "name": "DonutShop v0.8.10",
-  "published_at": "2026-11-29T03:05:36Z",
-  "html_url": "https://github.com/svirant/DonutShop/releases/tag/v0.8.10",
-  "body": "**sd2snes+ Link**\r\n- gameID based profiles now supported.\r\n- Use a \"gameID Consoles\" Address of: ```http://IP-ADDRESS/gameid```\r\n- gameID entries in \"gameDB\" consist of the rom filename without the path or extension.\r\n  - example: `Super Mario World (USA)`\r\n  - clicking \"+\" to add an entry will auto-populate the gameID field from an active game.\r\n- Thanks to @robertofelix and @ludufre\r\n- Project Page: https://sd2snes.ludufre.com/link/",
+  "tag": "v0.8.11",
+  "name": "DonutShop v0.8.11",
+  "published_at": "2026-11-30T18:43:38Z",
+  "html_url": "https://github.com/svirant/DonutShop/releases/tag/v0.8.11",
+  "body": "**Files**\r\n- Now Supported:\r\n  - Drag&Drop copies containing Files \"and\" Folders.\r\n  - Deleting nested folders containing files.\r\n- Transfer layout cleanup.\r\n- Great for updating **[Wobbling Pixels](https://bsky.app/profile/wobbling-pixels.bsky.social)** profiles.\r\n  - Type \"Wobbling Pixels\" in Files -> Search to find all files and folders.\r\n  - Cmd or Ctrl-click to select the first and Shift-click to select the last listing and click \"Delete\".\r\n  - Drag&Drop all three folders \"image\", \"mask\" and \"profile\" to **0:/** of the RetroTink SD card.\r\n\r\n**Misc**\r\n- Fixed: Baud selector dropdown would not retract in certain scenarios unless clicking on the top bar.",
   "prerelease": false,
   "full": {
-    "name": "DonutShop_v0.8.10_full.bin",
-    "size": 2134128,
-    "sha256": "9de506e5c0112a5c944b37276a28c61f4d3b3b0985e724751b7f683c4b587030"
+    "name": "DonutShop_v0.8.11_full.bin",
+    "size": 2140448,
+    "sha256": "385ad3570c43c62d2ff6989ae39c81d656375fca3d6845cd44c3ad39ed8f0ff7"
   },
   "xiao_full": {
-    "name": "DonutShop_v0.8.10_XIAO_full.bin",
-    "size": 2132288,
-    "sha256": "6da1b7fb1be903c0bd12faabe04db17a70e2f2d9b3025c5b13f89cd77624737f"
+    "name": "DonutShop_v0.8.11_XIAO_full.bin",
+    "size": 2138592,
+    "sha256": "5983fb3bbd28daaf379e79e5b383b03e496b8589f6f526f5c7aaac4c56a61530"
   },
   "recovery": {
     "name": "nora_recovery.bin",
