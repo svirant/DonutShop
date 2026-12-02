@@ -7,13 +7,13 @@
   "prerelease": false,
   "full": {
     "name": "DonutShop_v0.8.12_full.bin",
-    "size": 2151088,
-    "sha256": "1e011c69f536511670411ae7cbc8656a9516014fc23ad96ad98ff9ae8d37c109"
+    "size": 2151120,
+    "sha256": "abebe7d01aea07bdd75b5f7ecf6a3df1a14802347eb348a1eac95d41cca58aad"
   },
   "xiao_full": {
     "name": "DonutShop_v0.8.12_XIAO_full.bin",
-    "size": 2149312,
-    "sha256": "02de745e4f35f93297a095b6f522627721f943e611debc838cdeb1a609459155"
+    "size": 2149344,
+    "sha256": "4d0d4e0f50291d7453355edf73cd3cc0d605abdc117344fc5c74d553c3f09cb3"
   },
   "recovery": {
     "name": "nora_recovery.bin",
