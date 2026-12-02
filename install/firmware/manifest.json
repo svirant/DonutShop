@@ -1,19 +1,19 @@
 {
-  "tag": "v0.8.11",
-  "name": "DonutShop v0.8.11",
-  "published_at": "2026-11-30T18:43:38Z",
-  "html_url": "https://github.com/svirant/DonutShop/releases/tag/v0.8.11",
-  "body": "**Files**\r\n- Now Supported:\r\n  - Drag&Drop copies containing Files \"and\" Folders.\r\n  - Deleting nested folders containing files.\r\n- Transfer layout cleanup.\r\n- Great for updating **[Wobbling Pixels](https://bsky.app/profile/wobbling-pixels.bsky.social)** profiles.\r\n  - Type \"Wobbling Pixels\" in Files -> Search to find all files and folders.\r\n  - Cmd or Ctrl-click to select the first and Shift-click to select the last listing and click \"Delete\".\r\n  - Drag&Drop all three folders \"image\", \"mask\" and \"profile\" to **0:/** of the RetroTink SD card.\r\n\r\n**Misc**\r\n- Fixed: Baud selector dropdown would not retract in certain scenarios unless clicking on the top bar.",
+  "tag": "v0.8.12",
+  "name": "DonutShop v0.8.12",
+  "published_at": "2026-12-02T15:05:21Z",
+  "html_url": "https://github.com/svirant/DonutShop/releases/tag/v0.8.12",
+  "body": "**WebCtl**\r\n- Improved overall reconnection responsiveness.\r\n- Significantly faster WAKE button appearance when the RetroTink is asleep and refreshing/returning to WebCtl. Thanks @haxman\r\n\r\n**Files**\r\n- Automatically ignores MacOS metadata files with Drag&Drop copy. Files that start with ._ and .DS_Store files.",
   "prerelease": false,
   "full": {
-    "name": "DonutShop_v0.8.11_full.bin",
-    "size": 2140448,
-    "sha256": "385ad3570c43c62d2ff6989ae39c81d656375fca3d6845cd44c3ad39ed8f0ff7"
+    "name": "DonutShop_v0.8.12_full.bin",
+    "size": 2151088,
+    "sha256": "1e011c69f536511670411ae7cbc8656a9516014fc23ad96ad98ff9ae8d37c109"
   },
   "xiao_full": {
-    "name": "DonutShop_v0.8.11_XIAO_full.bin",
-    "size": 2138592,
-    "sha256": "5983fb3bbd28daaf379e79e5b383b03e496b8589f6f526f5c7aaac4c56a61530"
+    "name": "DonutShop_v0.8.12_XIAO_full.bin",
+    "size": 2149312,
+    "sha256": "02de745e4f35f93297a095b6f522627721f943e611debc838cdeb1a609459155"
   },
   "recovery": {
     "name": "nora_recovery.bin",
