@@ -13,7 +13,7 @@ See it in action: https://youtu.be/ldbfFbKzjh8
 
 [Current Guide](https://github.com/svirant/DonutShop/blob/main/DonutShop_API.md)
 
-Base URL: http://donutshop.local
+Base URL: http://donutshop.local , http://IP-ADDRESS/, or whatever FQDN assigned by your Router/DHCP/DNS server.
 - `GET /api/info` | Device and firmware information
 - `GET /api/status` | Current RetroTink and DonutShop status
 - `POST /api/command` | Send a RetroTink serial command
@@ -164,13 +164,17 @@ Match on Product Description, Vendor Name, which most HDMI consoles currently ha
 
 1. Upon reconnecting the USB cable, your board should **Successfully boot DonutShop** and leave you with an ORANGE led.
 2. With your computer or smartphone, join the broadcasted ```DonutShop_Setup``` WiFi to connect it to your home network.
-    - You can now also change the default "donutshop" Hostname. Must follow the rules listed and will have .local appended automatically.
-    - ONLY "a-z", "0-9", and "-" (hyphen) characters are allowed. (edge hyphens not allowed)
+    - You can now also change the default "donutshop" hostname.
+    - ONLY "a-z", "0-9", and "-" (hyphen) characters are allowed.
+    - mDNS will broadcast *hostname*.local automatically as a bonus.
 3. Follow the instructions listed and once complete, you should see a BLUE led (Nano only) indicating it's connected to WiFi and looking for addresses to connect to. If the BLUE led does not show, press the RST button one time.
     - For XIAO, re-connect the usb-c once more and ORANGE led activity should indicate it's connected.
 4. You should now be able to visit http://donutshop.local to confirm WiFi connectivity.
-5. Disconnect the Nano/XIAO and connect it to the OTG adapter. Connect the OTG assembly to the RT4K and everything should power on.
-6. Reconfirm connectivity to http://donutshop.local and refresh the page after the RT4K has fully booted.
+    -  If .local mDNS resolution does not work on your Network, check your DHCP server to find the FQDN or IP assigned.
+    -  Usually http://donutshop/ or http://IP-ADDRESS/ will work as well.
+    -  DonutShop only sets the hostname. Your Router/DHCP/DNS server is responsible for any suffix added. ex: http://donutshop.lan/
+5. Disconnect the Nano/XIAO and connect it to the OTG adapter. Connect the OTG assembly to the RetroTink and everything should power on.
+6. Reconfirm http connectivity to Donutshop and refresh the page after the RetroTink has fully booted.
 7. For all updates you can visit the "Firmware Update" section in Settings to "Check for Updates" and auto update to the latest.
 8. There is also a manual update section where you can apply any version's _update .bin file. Updating manually with the _full version will not work.
    
