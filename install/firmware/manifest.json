@@ -1,19 +1,19 @@
 {
-  "tag": "v0.8.12",
-  "name": "DonutShop v0.8.12",
-  "published_at": "2026-12-02T15:05:21Z",
-  "html_url": "https://github.com/svirant/DonutShop/releases/tag/v0.8.12",
-  "body": "**WebCtl**\r\n- Improved overall reconnection responsiveness.\r\n- Significantly faster WAKE button appearance when the RetroTink is asleep and refreshing/returning to WebCtl. Thanks @haxman\r\n\r\n**Files**\r\n- Automatically ignores MacOS metadata files with Drag&Drop copy. Files that start with ._ and .DS_Store files.",
+  "tag": "v0.8.13",
+  "name": "DonutShop v0.8.13",
+  "published_at": "2026-12-07T17:47:51Z",
+  "html_url": "https://github.com/svirant/DonutShop/releases/tag/v0.8.13",
+  "body": "**WebCtl**\r\n- \"Update Available\" badge for Experimental Firmware appears immediately after a new WebCtl session or page refresh. No longer has a 10s delay. (If one is available of course)\r\n- Removed slight horizontal page scroll that could occur on the Profiles / Settings tab.\r\n- All unnecessary background polling, now including TV status (if enabled), is suspended while OSD is active.\r\n\r\n**Settings**\r\n- Ability to change hostname without a reflash. Options -> Advanced",
   "prerelease": false,
   "full": {
-    "name": "DonutShop_v0.8.12_full.bin",
-    "size": 2151120,
-    "sha256": "abebe7d01aea07bdd75b5f7ecf6a3df1a14802347eb348a1eac95d41cca58aad"
+    "name": "DonutShop_v0.8.13_full.bin",
+    "size": 2170032,
+    "sha256": "2b597739ebae20b818eb41a63fbfb8481cd79a951bad2cfca28155645811fa6e"
   },
   "xiao_full": {
-    "name": "DonutShop_v0.8.12_XIAO_full.bin",
-    "size": 2149344,
-    "sha256": "4d0d4e0f50291d7453355edf73cd3cc0d605abdc117344fc5c74d553c3f09cb3"
+    "name": "DonutShop_v0.8.13_XIAO_full.bin",
+    "size": 2168176,
+    "sha256": "c723845c9c160dbe1a18f4fc30f524e181247bd1f4ea3b66a2e7fe3b0cbe4737"
   },
   "recovery": {
     "name": "nora_recovery.bin",
