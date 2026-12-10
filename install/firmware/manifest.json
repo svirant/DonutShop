@@ -3,7 +3,7 @@
   "name": "DonutShop v0.8.13",
   "published_at": "2026-12-07T17:47:51Z",
   "html_url": "https://github.com/svirant/DonutShop/releases/tag/v0.8.13",
-  "body": "**WebCtl**\r\n- \"Update Available\" badge for Experimental Firmware appears immediately after a new WebCtl session or page refresh. No longer has a 10s delay. (If one is available of course)\r\n- Removed slight horizontal page scroll that could occur on the Profiles / Settings tab.\r\n- All unnecessary background polling, now including TV status (if enabled), is suspended while OSD is active.\r\n\r\n**Settings**\r\n- Ability to change hostname without a reflash. Options -> Advanced",
+  "body": "**WebCtl**\r\n- \"Update Available\" badge for Experimental Firmware appears immediately after a new WebCtl session or page refresh. No longer has a 10s delay. (If one is available of course)\r\n- Removed slight horizontal page scroll that could occur on the Profiles / Settings tab.\r\n- All unnecessary background polling, now including TV status (if enabled), is suspended while OSD is active.\r\n\r\n**Settings**\r\n- Ability to change hostname without a reflash. Settings -> Options -> Advanced",
   "prerelease": false,
   "full": {
     "name": "DonutShop_v0.8.13_full.bin",
@@ -14,6 +14,11 @@
     "name": "DonutShop_v0.8.13_XIAO_full.bin",
     "size": 2168176,
     "sha256": "c723845c9c160dbe1a18f4fc30f524e181247bd1f4ea3b66a2e7fe3b0cbe4737"
+  },
+  "xiao_deluxe_full": {
+    "name": "DonutShopDeluxe_v0.8.13_XIAO_full.bin",
+    "size": 2278576,
+    "sha256": "c7c04d1c9413fc920833bf7cea7d03031ef83deae108b96a8ae57f9565326a63"
   },
   "recovery": {
     "name": "nora_recovery.bin",
