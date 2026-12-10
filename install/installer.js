@@ -6,6 +6,8 @@ const $ = (id) => document.getElementById(id);
 const ui = {
   browserWarning: $("browserWarning"),
   boardPicker: $("boardPicker"),
+  deluxeOption: $("deluxeOption"),
+  deluxeCheckbox: $("deluxeCheckbox"),
   instructionsWrap: $("instructionsWrap"),
   installSteps: $("installSteps"),
   releaseBadge: $("releaseBadge"),
@@ -137,10 +139,31 @@ function showError(message){
   log(`ERROR: ${message}`);
 }
 
+// Deluxe is a firmware variant, not a fourth physical board.
+function deluxeAsset(manifest = releaseManifest){
+  const asset = manifest?.xiao_deluxe_full;
+  const version = String(manifest?.tag || "").replace(/^v/, "");
+  if(!version || !asset || asset.name !== `DonutShopDeluxe_v${version}_XIAO_full.bin` ||
+     !Number.isSafeInteger(asset.size) || asset.size <= 0 || asset.size > XIAO_FLASH_SIZE_BYTES ||
+     !/^[0-9a-f]{64}$/i.test(String(asset.sha256 || ""))) return null;
+  return asset;
+}
+function selectedFirmwareName(){
+  return selectedBoard === "xiao" && ui.deluxeCheckbox.checked ? "DonutShop Deluxe" : "DonutShop";
+}
+function syncDeluxeOption(disabled){
+  const xiao = selectedBoard === "xiao";
+  const available = !!deluxeAsset();
+  ui.deluxeOption.classList.toggle("hidden", !xiao);
+  ui.deluxeCheckbox.disabled = !!disabled || busy || !xiao || !available;
+  ui.deluxeOption.title = available ? "" : "Deluxe firmware is not available in this release.";
+  if(!xiao || !available) ui.deluxeCheckbox.checked = false;
+}
 function setBoardButtonsDisabled(disabled){
   for(const button of ui.boardButtons){
     button.disabled = !!disabled;
   }
+  syncDeluxeOption(disabled);
 }
 
 function renderInstructions(board){
@@ -319,6 +342,9 @@ async function prepareRelease(){
     validateNanoLayout(manifest.full, manifest.recovery, manifest.helper);
     validateXiaoLayout(manifest.xiao_full);
     releaseManifest = manifest;
+    if(manifest.xiao_deluxe_full && !deluxeAsset(manifest)){
+      log("Deluxe firmware metadata is invalid; Deluxe is unavailable for this release.");
+    }
 
     ui.releaseVersion.textContent = manifest.tag || manifest.name || "—";
     ui.releaseDate.textContent = formatDate(manifest.published_at);
@@ -360,14 +386,17 @@ async function loadFirmwareForBoard(board){
 
   try{
     if(board === "xiao"){
-      validateXiaoLayout(releaseManifest.xiao_full);
-      ui.fullName.textContent = releaseManifest.xiao_full.name;
+      const asset = ui.deluxeCheckbox.checked ? deluxeAsset() : releaseManifest.xiao_full;
+      if(!asset) throw new Error("Selected XIAO firmware is not available in this release.");
+      validateXiaoLayout(asset);
+      ui.fullName.textContent = asset.name;
       ui.recoveryName.textContent = "—";
       ui.helperName.textContent = "—";
-      const xiaoFullData = await fetchAsset(releaseManifest.xiao_full);
+      const xiaoFullData = await fetchAsset(asset);
       if(generation !== firmwareLoadGeneration || selectedBoard !== board) return;
-      images = { xiaoFullData };
-      log("XIAO firmware is ready.");
+      images = { xiaoFullData, xiaoAssetName: asset.name };
+      ui.successBox.textContent = `${selectedFirmwareName()} installed successfully.`;
+      log(`XIAO ${selectedFirmwareName()} firmware is ready.`);
     }
     else{
       validateNanoLayout(releaseManifest.full, releaseManifest.recovery, releaseManifest.helper);
@@ -401,7 +430,10 @@ async function loadFirmwareForBoard(board){
 async function selectBoard(board){
   if(busy || !["xiao", "waveshare", "arduino"].includes(board)) return;
 
+  if(board !== "xiao" || selectedBoard !== "xiao") ui.deluxeCheckbox.checked = false;
   selectedBoard = board;
+  syncDeluxeOption(true);
+  ui.successBox.textContent = `${selectedFirmwareName()} installed successfully.`;
   ++firmwareLoadGeneration;
   stopBootloaderWatcher();
   showJtagFallback = false;
@@ -1032,6 +1064,14 @@ async function flashBootloaderDevice(portOverride = null, automatic = false){
 
 async function flashXiaoDevice(){
   if(busy || !images?.xiaoFullData || selectedBoard !== "xiao") return;
+  const asset = ui.deluxeCheckbox.checked ? deluxeAsset() : releaseManifest?.xiao_full;
+  if(!asset || images.xiaoAssetName !== asset.name){
+    images = null;
+    updateButtonForStage();
+    showError("Selected firmware changed. Select the XIAO firmware again before flashing.");
+    return;
+  }
+  const firmwareName = selectedFirmwareName();
 
   clearError();
   ui.successBox.classList.add("hidden");
@@ -1080,7 +1120,7 @@ async function flashXiaoDevice(){
 
     // XIAO intentionally does not erase the entire flash first and does not
     // receive the Nano Nora recovery image. Its merged full image starts at 0x0.
-    log("Writing XIAO DonutShop full image at 0x0…");
+    log(`Writing XIAO ${firmwareName} full image at 0x0…`);
     await loader.writeFlash({
       fileArray: [
         { data: images.xiaoFullData, address: cfg.firmware.fullAddress }
@@ -1109,7 +1149,7 @@ async function flashXiaoDevice(){
     setBusy(false);
     updateButtonForStage();
     ui.successBox.classList.remove("hidden");
-    log("XIAO installation complete.");
+    log(`XIAO ${firmwareName} installation complete.`);
 
     try{ await transport.disconnect(); }catch(_error){}
   }
@@ -1152,6 +1192,12 @@ async function handleJtagAction(){
 function init(){
   ui.startButton.addEventListener("click", handlePrimaryAction);
   ui.jtagButton.addEventListener("click", handleJtagAction);
+  ui.deluxeCheckbox.addEventListener("change", () => {
+    if(busy || ui.deluxeCheckbox.disabled || selectedBoard !== "xiao") return;
+    // loadFirmwareForBoard synchronously clears the previous image and disables flashing
+    // before its first await. A failed download never leaves the old image flashable.
+    void loadFirmwareForBoard("xiao");
+  });
   for(const button of ui.boardButtons){
     button.addEventListener("click", () => selectBoard(button.dataset.board));
   }

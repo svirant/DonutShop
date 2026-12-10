@@ -194,6 +194,7 @@ The Web UI allows you to live update the Consoles and gameID table. You no longe
 
 **ONLY** compatible with **2.4GHz** WiFi APs. Configured during initial setup process. If you need to change SSID or password, "DonutShop_Setup" will automatically reappear after not being able to connect.
 
+<!---
 ## [Advanced] Programming the Arduino Nano ESP32 with custom .ino changes
 
 I recommend the [Official Arduino IDE and guide](https://docs.arduino.cc/software/ide-v2/tutorials/getting-started-ide-v2/) if you're unfamiliar with Arduinos. All .ino files used for programming are listed above. The following Libraries will also need to be added in order to Compile successfully.<br />
@@ -212,27 +213,13 @@ I recommend the [Official Arduino IDE and guide](https://docs.arduino.cc/softwar
 - Pin Numbering - "By Arduino pin (default)"
 - USB Mode - "Debug mode (Hardware CDC)" / **Important that this is selected!**
 5. To flash the changes, select "Sketch" -> "Upload"
-
+-->
 ## Thank you!
 
   - BIG Thanks goes to Mike Chi of RetroTink for early access to the documentation and most importantly the WebCtl test app that made this possible.
   - The RetroTink Discord for beta testing feedback.
   - Bob @ RetroRGB for always supporting and being an invaluable resource to the community.
   - Huge thanks to @CielFricker249 / "Aru" on the RetroTink Discord for the gameID idea and testing of the Donut Dongle project as well!
-
-## TroubleShooting ##
-
-The 🔵 and 🟢 leds indicate WiFi and usb serial/gameID lookup. This should help diagnose as a first step.
-
-If you are sure of these settings, and it still does not work, try the following to test the usb serial connection:
-  - Configure your Arduino Nano ESP32 with the provided "DonutShop_usb-only-test.ino". This is configured to only load "remote profile 8".
-    - You can change the 8 to 1 - 9 if needed.
-  - Verify that everything is connected with your OTG adapter and has power.
-  - Press the reset button on top of the device and within a couple of seconds it should load the remote profile.
-
-    If this works, then there must be a wifi connectivity issue somewhere. 
-
-    Here is a video of the "usb only test" being performed: https://www.youtube.com/watch?v=XP7OSW7X0DQ
 
 ## Alternative Flashing Steps
 
@@ -250,3 +237,172 @@ If you are sure of these settings, and it still does not work, try the following
 10. Click **Add File**, set the next Flash Address to **0xF70000**, Choose ```nora_recovery.bin``` (XIAO can skip this step)
 11. Click **Program**
 12. Once complete, reconnect the USB cable of the device and continue **Setup** below...
+
+<br><br>
+
+
+# DonutShop *Deluxe*
+is DonutShop enhanced with... 
+- RetroTink 6X compatibility via a HD-15 adapter
+- Auto-profiles from RS-232 based Switches
+- IR Remote Support
+- Scalable Video Switch (SVS) support
+- USB-C serial support for RetroTink4K Pro/CE
+- Dedicated "Donut device" compatible port
+
+<br>
+
+<p align="left"><img src="./images/DSD1.JPG" width="850" alt=""></p>
+<p align="left"><img src="./images/DSD2.JPG" width="850" alt=""></p>
+<p align="left"><img src="./images/DSD3.JPG" width="850" alt=""></p>
+<p align="left"><img src="./images/DSD4.JPG" width="850" alt=""></p>
+<br>
+
+## Layout
+<p align="left"><img src="./images/DSD_layout.JPG" width="850" alt=""></p>
+
+| Port    | Notes |
+| ---------- | ------ |
+| **Port 1**  | Dedicated for RS-232 Switches such as MT-VIKI, TESmart, and Extron.  |
+| **Port 2**  | IR Receiver or additional RS-232 Switches selectable via Jumpers.<br>Set both sets of Jumpers to either "SW2" for RS-232 Switch support or "IR" for IR Receiver support. Picture shown above. |
+| **Port 3**  | Dedicated receive only Port for UART / Low voltage serial devices such as all previous Donut devices and Otaku mods. If you were using the previous generation of HD-15/VGA adapter, you must connect those devices here instead. |
+| **usb-c** | Power or usb-c serial when combined with an OTG adapter. The later is only supported on RT4K Pro/CE. |
+| **3.5mm TRRS serial output** | Serial output that connects to the HD-15 adapter. Cable length used to connect to the HD-15 adapter **MUST** be 0.5 meters or less to support the fastest speed of 2,000,000 baud. 1 meter cable length has been shown to work at 1,000,000 baud. Cable MUST be 4-pole/TRRS type to support a SVS connected to the HD-15 port. A standard 3-pole/TRS/Stereo aux cable is compatible as well however will not support auto-profiles from a connected SVS. The additional pole is required to pass serial from the SVS to the DonutShop Deluxe at its slower 9600 baud rate. |
+
+| Baud Rate | Notes |
+| --------- | ------- |
+| 2,000,000 | translates to about 90KB/s upload and 180KB/s download speeds. Uploads via HD-15 serial are only reliable when used in "ACK" mode which drops the throughput compared to usb-c serial. |
+| 1,000,000 | 75KB/s upload and 90KB/s download |
+
+<br>
+
+
+
+
+## Supported Switches
+(current list, but not limited to)
+| **Switch**    | Supported | Notes |
+| ------------- | ------------- |------------- |
+| TESmart 16x1 HDMI  | yes, confirmed first hand  | [Amazon](https://a.co/d/9XwZDlt) link for reference|
+| TESmart 8x1 HDMI  | unconfirmed, but should work, let me know! | |
+| MT-VIKI 8 port HDMI | yes, confirmed first hand | [Amazon](https://a.co/d/eHo5uKs) link for reference. **Disable MT-VIKI beeping by pressing the "#" button on it's remote.** |
+| Extron RGBHV sw6  | yes, confirmed first hand  | auto-profiles triggered by manual selection or auto-switching |
+| Extron SW4 VGA Ars | yes, confirmed by "Nobody" on the RT4K Discord | auto-profiles triggered by manual selection or auto-switching |
+| Extron DXP 88 | yes, confirmed first hand | Auto-switching can be enabled in "Options" section of .ino.  Works with Presets. On SW1, Preset 1 is S1_ profile. On SW2, Preset 1 is S101_ profile, etc. <br><br>Power up the switch before connecting the DonutHole. |
+| Extron CrossPoint Plus, MVX, etc | yes, confirmed by other users | Auto-switching can be enabled for switches that supports DSVP and are RGBS/HDMI/DVI signal types. By default, works with Presets as shown in the Note above. |
+| Extron CrossPoint E-series  | yes, works with Presets and Input changes | Must set ExtronVideoOutputPortSW1 / SW2 variable to output connected to RT4K |
+
+### Optional Adapters
+<p align="left"><img src="./images/DSD_adapters.JPG" width="850" alt=""></p>
+
+- [TESmart](https://github.com/svirant/DonutDongle/tree/main/Accessories)
+- [MT-VIKI / DB-9 / Extron](https://github.com/svirant/DonutDongle/tree/main/Accessories)
+
+**Requirements**
+- Make sure **"Auto Load SVS"** is **"On"** under the RetroTink Profiles menu.  
+- The RetroTink checks the **/profile/SVS** subfolder for profiles and need to be named: **S\<input number>_\<user defined>.rt6** for 6X and **rt4** for RT4K.  For example, SVS input 1 would look for a profile that is named S1_SNES.rt4.  If there’s more than one profile that fits the pattern, the first match is used.
+
+<br />
+
+## IR Remote Control
+When using the optional IR Receiver, the IR reception of the RetroTink can be been greatly enhanced. You can think of it as an IR repeater, but instead talks to the RetroTink via Serial for solid communication. Since DonutShop Deluxe is in the middle, other features can be added such as:
+
+ - SAFE button once + profile button 1 - 12 loads profiles of your choosing. Configured in the Settings → IR Remote Mapping section of WebCtl.
+  
+ - Normally, if you power on your console before waking the RetroTink, the RetroTink will have not seen the profile change. Using the remote's POWER button, in this configuration, will wake the RetroTink "and" resend the profile after it's finished waking.
+
+ - AUX8 button + Power button power cycles your TV. (TV Control must be configured in Settings → Options)
+
+ - AUX8 pressed twice, manually enter a SVS profile to load with the profile buttons using 1 - 9 and 10,11,12 buttons for 0. Must use 3 digits. Ex: 001 = 1, 010 = 10, etc
+
+ - AUX8 pressed 3x will perform the standard AUX8 action
+
+ - AUX5 will load the previous profile. Repeated presses will switch back/forth the last 2 profiles. Great for A/B comparisons. Configurable in Settings → IR Remote Mapping.
+ 
+ - SAFE button once + AUX5 takes an input source screenshot. (small file)
+ 
+ - SAFE button once + AUX6 takes an output scaled screenshot. (large file)
+ 
+ - MT-ViKI 8 Port HDMI switch's inputs can be changed. Enabled in Settings → IR Receiver Options.
+    - AUX7 + button 1-8 for inputs 1-8 on Port1 (SVS profiles 1 - 8)
+    - AUX8 + button 1-8 for inputs 1-8 on Port2 (SVS profiles 101 - 108)
+
+ - TESmart 16x1 HDMI switch's inputs can changed. Enabled in Settings → IR Receiver Options.
+    - AUX7 + button 1-12 for inputs 1-12, aux1-4 for inputs 13-16 on Port1 (SVS profiles 1 - 16)
+    - AUX8 + button 1-12 for inputs 1-12, aux1-4 for inputs 13-16 on Port2 (SVS profiles 101 - 116)
+
+- **Alternate SVS Profile Banks**: Have you ever wanted to add CRT effects to all your existing SVS profiles? Or have all your profiles output at 480p instead of 1080p? With this feature, you can create up to nine alternate banks of SVS profiles and switch between them using your remote. Automatic profile switching continues to work normally, but loads profiles from the selected bank instead.
+
+  Press **SAFE twice + profile button 1–9** to activate the corresponding bank. For example, instead of `S1_SNES.rt4` loading, `S1001_SNES.rt4` will load when Bank 1 is active.
+
+  Here are some examples of the naming pattern used for each bank:
+
+  - SAFE ×2 + 1 = `S1001_SNES-CRT.rt4`
+  - SAFE ×2 + 2 = `S2001_SNES-1080p.rt4`
+  - SAFE ×2 + 3 = `S3001_SNES-Zoomed.rt4`
+  - SAFE ×2 + 4 = `S4001_SNES.rt4`
+  - SAFE ×2 + 5 = `S5001_SNES.rt4`
+  - SAFE ×2 + 6 = `S6001_SNES.rt4`
+  - SAFE ×2 + 7 = `S7001_SNES.rt4`
+  - SAFE ×2 + 8 = `S8001_SNES.rt4`
+  - SAFE ×2 + 9 = `S9001_SNES.rt4`
+
+  The first digit represents the bank number, while the last three digits represent the original SVS profile number. For example, with Bank 2 active:
+
+  - `S1_SNES.rt4` → `S2001_SNES-1080p.rt4`
+  - `S2_Genesis.rt4` → `S2002_Genesis-1080p.rt4`
+  - `S100_NES.rt4` → `S2100_NES-1080p.rt4`
+
+  The descriptive name following the underscore can be anything you like. Only the numbering pattern before the underscore matters. It's up to you to create these alternate banks of profiles on your SD card.
+
+  To deactivate the alternate bank and return to your regular SVS profiles, press **SAFE twice + profile button 10, 11, or 12**.
+
+<br>
+
+## Flashing DonutShop Deluxe
+Follow the [guide above](https://github.com/svirant/DonutShop/#flashing) for the standard DonutShop procedure. There will be a "DonutShop Deluxe" checkbox below the XIAO ESP32S3 option.
+
+## Ordering PCBs
+PCBs for this project:
+ - [DonutShop Deluxe](https://github.com/svirant/DonutShop/tree/main/Deluxe/DonutShop_Deluxe_gerber.zip)
+ - [HD-15 Adapter](https://github.com/svirant/DonutShop/tree/main/Deluxe/HD15_TRRS_Passthrough.zip)
+- (Optional) [TESmart](https://github.com/svirant/DonutDongle/tree/main/Accessories)
+- (Optional) [MT-VIKI / Extron / DB9](https://github.com/svirant/DonutDongle/tree/main/Accessories)
+ 
+There are plenty of options for PCB manufacturing but I prefer [JLCPCB](https://jlcpcb.com) (No affiliation). Using the gerber (.zip) files provided, it's easy to place an order. Below are some tips/guidelines:
+- 1.6mm Thickness
+- For Surface Finish, "HASL(with lead)" is fine.
+- 4 Layer PCBs are the same cost as 2 Layer for the HD15 Adapter. Because of that, the inner 2 layers are being used as ground planes for better EMI protection.
+- All remaining default options should be fine
+
+## Assembly
+
+[Interactive HTML BOM](https://svirant.github.io/DonutShop/images/ibom.html)
+
+[<img width="400" src="./images/ibom.png" />](https://svirant.github.io/DonutShop/images/ibom.html)
+
+## PCB
+<img width="400" src="./images/DSD_pcb.png">
+
+## Schematic
+<img width="400" src="./images/DSD_schematic.png">
+
+## 3D Printed Parts
+[HD-15 / VGA Case](https://github.com/svirant/DonutDongle/blob/main/Adapters/VGA_Passthrough_Split_case.3mf)<br>
+[DonutShop Deluxe](https://github.com/svirant/DonutShop/tree/main/Deluxe/DonutShop_Deluxe.3mf)
+
+
+## Bill of Materials (BOM)
+
+| **Qty**    | Designation | Part |  Link  |  Notes |
+| ------------- | ------------- |------------- |------------- |------------- |
+| 5  | C1 - C5 | 0.1 uf / 100nf 50V X7R 0805 Capacitor| [Digikey](https://www.digikey.com/en/products/detail/yageo/CC0805KRX7R9BB104/302874) | |
+| 2  | R1, R2 | 1.5K OHM 1% 1/8W 0805 Resistor | [Digikey](https://www.digikey.com/en/products/detail/yageo/RC0805FR-071K5L/727496) | |
+| 1  | U1 | MAX3232 SOP-16 RS-232 Interface IC | [AliExpress](https://www.aliexpress.us/item/3256806732083484.html) | |
+| 3  | J9-J11 | PJ-320 3.5mm 3 Pin DIP | [AliExpress](https://www.aliexpress.us/item/3256806524068637.html) | Color: PJ-320B | 
+| 1  | J1 | PJ-320A 3.5mm 4 Pin DIP | [AliExpress](https://www.aliexpress.us/item/3256802925347427.html) | | 
+| 2  | JP3,JP4 | 2.54mm male pin headers | | breakoff to length | 
+| 1  | U3 | XIAO ESP32-S3 | [SeeedStudio](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html) | Pin Header: Un-Soldered |
+| 1  | | 0.5 meter TRRS cable | [AliExpress](https://www.aliexpress.us/item/3256808836326800.html) | Length: 0.5M |
+| 1  | | usb-c cable for power | [AliExpress](https://www.aliexpress.us/item/3256806983355947.html) | |
+| 1  | | (optional) IR Receiver | [AliExpress](https://www.aliexpress.us/item/3256807513488026.html) | |

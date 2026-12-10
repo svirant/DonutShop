@@ -59,6 +59,7 @@ jobs:
 
           NANO_FULL_NAME="DonutShop_v${VERSION}_full.bin"
           XIAO_FULL_NAME="DonutShop_v${VERSION}_XIAO_full.bin"
+          DELUXE_FULL_NAME="DonutShopDeluxe_v${VERSION}_XIAO_full.bin"
           RECOVERY_NAME="nora_recovery.bin"
           HELPER_NAME="dfu_to_usb_jtag.bin"
 
@@ -110,6 +111,20 @@ jobs:
           HELPER_SHA="$(sha256sum "$FIRMWARE_DIR/$HELPER_NAME" | awk '{print $1}')"
 
           gh api "repos/$REPO/releases/tags/$TAG" > "$RUNNER_TEMP/release.json"
+          DELUXE_ASSET_JSON=null
+          if jq -e --arg name "$DELUXE_FULL_NAME" 'any(.assets[]?; .name == $name)' "$RUNNER_TEMP/release.json" >/dev/null; then
+            gh release download "$TAG" --repo "$REPO" --pattern "$DELUXE_FULL_NAME" --dir "$FIRMWARE_DIR" --clobber
+            DELUXE_FULL_SIZE="$(stat -c%s "$FIRMWARE_DIR/$DELUXE_FULL_NAME")"
+            if (( DELUXE_FULL_SIZE <= 0 || DELUXE_FULL_SIZE > 8 * 1024 * 1024 )); then
+              echo "Invalid Deluxe full image size: $DELUXE_FULL_SIZE"
+              exit 1
+            fi
+            DELUXE_FULL_SHA="$(sha256sum "$FIRMWARE_DIR/$DELUXE_FULL_NAME" | awk '{print $1}')"
+            DELUXE_ASSET_JSON="$(jq -cn --arg name "$DELUXE_FULL_NAME" --argjson size "$DELUXE_FULL_SIZE" --arg sha256 "$DELUXE_FULL_SHA" '{name:$name,size:$size,sha256:$sha256}')"
+            echo "Mirrored $DELUXE_FULL_NAME ($DELUXE_FULL_SIZE bytes)"
+          else
+            echo "No Deluxe full image in Release $TAG; Deluxe option will be disabled."
+          fi
 
           RELEASE_NAME="$(jq -r '.name // .tag_name' "$RUNNER_TEMP/release.json")"
           PUBLISHED_AT="$(jq -r '.published_at // .created_at // ""' "$RUNNER_TEMP/release.json")"
@@ -129,6 +144,7 @@ jobs:
             --arg xiao_full_name "$XIAO_FULL_NAME" \
             --argjson xiao_full_size "$XIAO_FULL_SIZE" \
             --arg xiao_full_sha "$XIAO_FULL_SHA" \
+            --argjson xiao_deluxe_full "$DELUXE_ASSET_JSON" \
             --arg recovery_name "$RECOVERY_NAME" \
             --argjson recovery_size "$RECOVERY_SIZE" \
             --arg recovery_sha "$RECOVERY_SHA" \
@@ -153,6 +169,7 @@ jobs:
                 size: $xiao_full_size,
                 sha256: $xiao_full_sha
               },
+              xiao_deluxe_full: $xiao_deluxe_full,
               recovery: {
                 name: $recovery_name,
                 size: $recovery_size,

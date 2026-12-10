@@ -7,7 +7,7 @@
   <title>DonutShop Firmware Installer</title>
   <meta name="description" content="Install DonutShop firmware on XIAO ESP32S3, Waveshare Nano ESP32-S3, or Arduino Nano ESP32.">
   <link rel="stylesheet" href="./style.css?v=windows-driver-step-v2">
-  <link rel="stylesheet" href="./board-selector.css?v=xiao-board-select-v1">
+  <link rel="stylesheet" href="./board-selector.css?v=xiao-deluxe-checkbox-v1">
 </head>
 <body>
   <main class="page-shell">
@@ -29,6 +29,10 @@
           <span class="board-image-wrap"><img src="./boards/xiao-esp32s3.jpeg" alt="XIAO ESP32S3"></span>
           <span class="board-choice-name">XIAO ESP32S3</span>
         </button>
+        <label id="deluxeOption" class="deluxe-option hidden">
+          <input id="deluxeCheckbox" type="checkbox" autocomplete="off" disabled>
+          <span>DonutShop Deluxe</span>
+        </label>
         <button class="board-choice" type="button" data-board="waveshare" aria-pressed="false" disabled>
           <span class="board-image-wrap"><img src="./boards/waveshare-nano-esp32-s3.jpeg" alt="Waveshare Nano ESP32-S3"></span>
           <span class="board-choice-name">Waveshare Nano ESP32-S3</span>
@@ -81,6 +85,6 @@
   </main>
 
   <script src="./config.js?v=xiao-board-select-v1"></script>
-  <script type="module" src="./installer.js?v=xiao-board-select-v1"></script>
+  <script type="module" src="./installer.js?v=xiao-deluxe-checkbox-v1"></script>
 </body>
 </html>
