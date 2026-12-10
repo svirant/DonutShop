@@ -1,6 +1,5 @@
 # DonutShop
-is an ESP32-S3 + OTG adapter that allows you to manage your RetroTink 4K/CE over WiFi. Other features include gameID based profiles over http or HDMI metadata.<br />
-
+is an ESP32-S3 + OTG adapter that allows you to manage your RetroTink 4K/CE over WiFi. Other features include TV Control, gameID based profiles over http or HDMI metadata.<br />
 
 <p align="center"><img width="850" src="./images/3.JPG"></p>
 
@@ -8,44 +7,6 @@ See it in action: https://youtu.be/ldbfFbKzjh8
 
 > [!TIP]
 > If DIY is not your thing. I have assembled versions available in my [Ko-fi](https://ko-fi.com/donutswdad/shop) shop that include a case.
-
-## DonutShop API
-
-[Current Guide](https://github.com/svirant/DonutShop/blob/main/DonutShop_API.md)
-
-Base URL: http://donutshop.local , http://IP-ADDRESS/, or whatever FQDN assigned by your Router/DHCP/DNS server.
-- `GET /api/info` | Device and firmware information
-- `GET /api/status` | Current RetroTink and DonutShop status
-- `POST /api/command` | Send a RetroTink serial command
-  - Body: `{"command": "status"}`
-- `GET /api/files/` | List the SD card root
-- `GET /api/files/<path>` | List a directory or download a file
--  `PUT /api/files/<path>` | Create or overwrite a file
-- `DELETE /api/files/<path>` | Delete a file or empty folder
-- `POST /api/files/mkdir` | Create a folder
-  - Body: `{"path": "profile/SVS/New Folder"}`
-- `POST /api/files/move` | Move or rename a file or folder
-  - Body: `{"source": "profile/SVS/Old.rt4", "destination": "profile/SVS/New.rt4"}` 
-- Additional info/status fields imminent
-
-## DonutShop ft. WebCtl
-
- - Requires RT4K v1.75+ experimental firmware, not the latest 1.9.6 stable firmware.
- - In a nutshell, with WebCtl on DonutShop, you gain:
-    - Dashboard of RT4K statuses, ability to change Input/Output/Resolution/Modelines
-    - Flash latest experimental firmware over Wi-Fi directly from Github
-    - Remote + OSD
-    - File Manager with bulk file operations including, cut/copy/paste/delete/download,drag & drop uploads.
-      - Search for files, folders, profiles. Available in Profile Pickers as well.
-      - Load profiles by double-clicking on the filename, allowing you to quickly try out new profiles.
-      - Save live profile to current directory with the option to change name
-      - View .html files immediately in-browser. Great for reading various guides found on the SD Card image.
-      - Edit & Save .txt files in-browser for immediate changes to various features that use .txt files.
-    - RetroTink "kitchen sink" Diagnostics page
-    - Profile Automation using gameID or HDMI metadata
-    - TV Control with LG webOS TVs
-
-<br>
 
 ## Mobile View
 
@@ -71,6 +32,23 @@ Base URL: http://donutshop.local , http://IP-ADDRESS/, or whatever FQDN assigned
 <p align="left"><img src="./images/15.JPG" width="850" alt=""></p>
 <p align="left"><img src="./images/12.JPG" width="450" alt=""></p>
 <p align="left"><img src="./images/10.JPG" width="450" alt=""></p>
+
+## DonutShop ft. WebCtl
+
+ - Requires RT4K v1.75+ experimental firmware, not the latest 1.9.6 stable firmware.
+ - In a nutshell, with WebCtl on DonutShop, you gain:
+    - Dashboard of RT4K statuses, ability to change Input/Output/Resolution/Modelines
+    - Flash latest experimental firmware over Wi-Fi directly from Github
+    - Remote + OSD
+    - File Manager with bulk file operations including, cut/copy/paste/delete/download,drag & drop uploads.
+      - Search for files, folders, profiles. Available in Profile Pickers as well.
+      - Load profiles by double-clicking on the filename, allowing you to quickly try out new profiles.
+      - Save live profile to current directory with the option to change name
+      - View .html files immediately in-browser. Great for reading various guides found on the SD Card image.
+      - Edit & Save .txt files in-browser for immediate changes to various features that use .txt files.
+    - RetroTink "kitchen sink" Diagnostics page
+    - Profile Automation using gameID or HDMI metadata
+    - TV Control with LG webOS TVs
 
 ## Parts used
 
@@ -154,6 +132,27 @@ Match on Product Description, Vendor Name, which most HDMI consoles currently ha
 | 🟢 Nano| 1 second blink is gameID match found and SVS profile being sent to RT4K | |  | 
 | 🔴 Nano| | Power| No way to control as it's hardwired in. May just need to cover with tape. |
 
+
+## DonutShop API
+
+[Current Guide](https://github.com/svirant/DonutShop/blob/main/DonutShop_API.md)
+
+Base URL: http://donutshop.local , http://IP-ADDRESS/, or whatever FQDN assigned by your Router/DHCP/DNS server.
+- `GET /api/info` | Device and firmware information
+- `GET /api/status` | Current RetroTink and DonutShop status
+- `POST /api/command` | Send a RetroTink serial command
+  - Body: `{"command": "status"}`
+- `GET /api/files/` | List the SD card root
+- `GET /api/files/<path>` | List a directory or download a file
+-  `PUT /api/files/<path>` | Create or overwrite a file
+- `DELETE /api/files/<path>` | Delete a file or empty folder
+- `POST /api/files/mkdir` | Create a folder
+  - Body: `{"path": "profile/SVS/New Folder"}`
+- `POST /api/files/move` | Move or rename a file or folder
+  - Body: `{"source": "profile/SVS/Old.rt4", "destination": "profile/SVS/New.rt4"}` 
+- Additional info/status fields imminent
+
+
 ## Flashing 
 
 1. Open the [DonutShop Firmware Installer](https://svirant.github.io/DonutShop/install/) in Brave/Chrome/Edge.
@@ -178,7 +177,7 @@ Match on Product Description, Vendor Name, which most HDMI consoles currently ha
 7. For all updates you can visit the "Firmware Update" section in Settings to "Check for Updates" and auto update to the latest.
 8. There is also a manual update section where you can apply any version's _update .bin file. Updating manually with the _full version will not work.
    
-## General Setup
+## gameID Consoles Setup
 
 For Consoles, quickest if IP address is used versus Domain address:
   - Ex: http://10.0.1.10/gameid vs http://ps1digital.local/gameid 
