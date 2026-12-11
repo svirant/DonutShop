@@ -267,13 +267,13 @@ is DonutShop enhanced with...
 | **Port 2**  | IR Receiver or additional RS-232 Switches selectable via Jumpers.<br>Set both sets of Jumpers to either "SW2" for RS-232 Switch support or "IR" for IR Receiver support. Picture shown above. |
 | **Port 3**  | Dedicated receive only Port for UART / Low voltage serial devices such as all previous Donut devices and Otaku mods. If you were using the previous generation of HD-15/VGA adapter, you must connect those devices here instead. Will relay remote serial commands in addition to SVS profiles to the RetroTink. |
 | **usb-c** | Power or usb-c serial when combined with an OTG adapter. The later is only supported on RT4K Pro/CE and the preferred way to connect to a RetroTink4K. |
-| **3.5mm TRRS serial output** | Serial output that connects to the HD-15 adapter. Required for the RT6X. Cable length used to connect to the HD-15 adapter **MUST** be 0.5 meters or less to support the fastest speed of 2,000,000 baud. 1 meter cable length has been shown to work at 1,000,000 baud. Cable MUST be 4-pole/TRRS type to support a SVS connected to the HD-15 port. A standard 3-pole/TRS/Stereo aux cable is compatible as well however will not support auto-profiles from a connected SVS. The additional pole is required to pass serial from the SVS to the DonutShop Deluxe at its slower 9600 baud rate. |
+| **3.5mm&nbsp;TRRS serial output** | Serial output that connects to the HD-15 adapter. Required for the RT6X. Cable length used to connect to the HD-15 adapter **MUST** be 0.5 meters or less to support the fastest speed of 2,000,000 baud. 1 meter cable length has been shown to work at 1,000,000 baud. Cable MUST be 4-pole/TRRS type to support a SVS connected to the HD-15 port. A standard 3-pole/TRS/Stereo aux cable is compatible as well however will not support auto-profiles from a connected SVS. The additional pole is required to pass serial from the SVS to the DonutShop Deluxe at its slower 9600 baud rate. |
 
-| Baud Rate | Notes |
-| --------- | ------- |
+| Baud Rate   | Notes |
+| ------------ | ------- |
 | 2,000,000 | Translates to about 90KB/s upload and 180KB/s download speeds. Uploads via HD-15 serial are only reliable when used in "ACK" mode which drops the throughput compared to usb-c serial. |
 | 1,000,000 | 75KB/s upload and 90KB/s download. |
-| < 1,000,000 | Various lower baud rates are supported but shouldn't be required. If you are having issues, the culprit is usually the aux cable itself and/or length. |
+| <&nbsp;1,000,000 | Various lower baud rates are supported but shouldn't be required. If you are having issues, the culprit is usually the aux cable itself and/or length. |
 
 <br>
 
@@ -284,7 +284,7 @@ is DonutShop enhanced with...
 (current list, but not limited to)
 | **Switch**    | Supported | Notes |
 | ------------- | ------------- |------------- |
-| TESmart 16x1 HDMI  | yes, confirmed first hand  | [Amazon](https://a.co/d/9XwZDlt) link for reference|
+| TESmart&nbsp;16x1&nbsp;HDMI  | yes, confirmed first hand  | [Amazon](https://a.co/d/9XwZDlt) link for reference|
 | TESmart 8x1 HDMI  | unconfirmed, but should work, let me know! | |
 | MT-VIKI 8 port HDMI | yes, confirmed first hand | [Amazon](https://a.co/d/eHo5uKs) link for reference. **Disable MT-VIKI beeping by pressing the "#" button on it's remote.** |
 | Extron RGBHV sw6  | yes, confirmed first hand  | auto-profiles triggered by manual selection or auto-switching |
@@ -380,7 +380,7 @@ There are plenty of options for PCB manufacturing but I prefer [JLCPCB](https://
 - 1.6mm Thickness
 - For Surface Finish, "HASL(with lead)" is fine.
 - 4 Layer PCBs are the same cost as 2 Layer for the HD15 Adapter. Because of that, the inner 2 layers are being used as ground planes for better EMI protection.
-- All remaining default options should be fine
+- All remaining default options should be fine.
 
 ## Assembly
 
@@ -414,8 +414,10 @@ There are plenty of options for PCB manufacturing but I prefer [JLCPCB](https://
 | 1  | U1 | MAX3232 SOP-16 RS-232 Interface IC | [AliExpress](https://www.aliexpress.us/item/3256806732083484.html) | |
 | 3  | J9-J11 | PJ-320 3.5mm 3 Pin DIP | [AliExpress](https://www.aliexpress.us/item/3256806524068637.html) | Color: PJ-320B | 
 | 1  | J1 | PJ-320A 3.5mm 4 Pin DIP | [AliExpress](https://www.aliexpress.us/item/3256802925347427.html) | | 
-| 2  | JP3,JP4 | 2.54mm male pin headers | | breakoff to length | 
+| 2  | JP3,JP4 | 2.54mm 1x3 male pin headers | | breakoff to length | 
+| 2  | JP3,JP4 | 2.54mm Jumper cap | [AliExpress](https://www.aliexpress.us/item/3256809697921112.html) | Color: 2.54mm pitch closed |
 | 1  | U3 | XIAO ESP32-S3 | [SeeedStudio](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html) | Pin Header: Un-Soldered |
+| 1  | U3 | 1x6, 1x3, 1x2 length 2.54mm male pin headers | | flush cut headers on XIAO side, then solder |
 | 1  | | 0.5 meter TRRS cable | [AliExpress](https://www.aliexpress.us/item/3256808836326800.html) | Length: 0.5M |
 | 1  | | usb-c cable for power | [AliExpress](https://www.aliexpress.us/item/3256806983355947.html) | |
 | 1  | | (optional) IR Receiver | [AliExpress](https://www.aliexpress.us/item/3256807513488026.html) | |
