@@ -252,10 +252,10 @@ is DonutShop enhanced with...
 
 <br>
 
-<p align="left"><img src="./images/DSD1.JPG" width="850" alt=""></p>
+<p align="left"><img src="./images/DSD1b.JPG" width="850" alt=""></p>
 <p align="left"><img src="./images/DSD2.JPG" width="850" alt=""></p>
 <p align="left"><img src="./images/DSD3.JPG" width="850" alt=""></p>
-<p align="left"><img src="./images/DSD4.JPG" width="850" alt=""></p>
+<p align="left"><img src="./images/DSD4b.JPG" width="850" alt=""></p>
 <br>
 
 ## Layout
@@ -265,14 +265,15 @@ is DonutShop enhanced with...
 | ---------- | ------ |
 | **Port 1**  | Dedicated for RS-232 Switches such as MT-VIKI, TESmart, and Extron.  |
 | **Port 2**  | IR Receiver or additional RS-232 Switches selectable via Jumpers.<br>Set both sets of Jumpers to either "SW2" for RS-232 Switch support or "IR" for IR Receiver support. Picture shown above. |
-| **Port 3**  | Dedicated receive only Port for UART / Low voltage serial devices such as all previous Donut devices and Otaku mods. If you were using the previous generation of HD-15/VGA adapter, you must connect those devices here instead. |
-| **usb-c** | Power or usb-c serial when combined with an OTG adapter. The later is only supported on RT4K Pro/CE. |
-| **3.5mm TRRS serial output** | Serial output that connects to the HD-15 adapter. Cable length used to connect to the HD-15 adapter **MUST** be 0.5 meters or less to support the fastest speed of 2,000,000 baud. 1 meter cable length has been shown to work at 1,000,000 baud. Cable MUST be 4-pole/TRRS type to support a SVS connected to the HD-15 port. A standard 3-pole/TRS/Stereo aux cable is compatible as well however will not support auto-profiles from a connected SVS. The additional pole is required to pass serial from the SVS to the DonutShop Deluxe at its slower 9600 baud rate. |
+| **Port 3**  | Dedicated receive only Port for UART / Low voltage serial devices such as all previous Donut devices and Otaku mods. If you were using the previous generation of HD-15/VGA adapter, you must connect those devices here instead. Will relay remote serial commands in addition to SVS profiles to the RetroTink. |
+| **usb-c** | Power or usb-c serial when combined with an OTG adapter. The later is only supported on RT4K Pro/CE and the preferred way to connect to a RetroTink4K. |
+| **3.5mm TRRS serial output** | Serial output that connects to the HD-15 adapter. Required for the RT6X. Cable length used to connect to the HD-15 adapter **MUST** be 0.5 meters or less to support the fastest speed of 2,000,000 baud. 1 meter cable length has been shown to work at 1,000,000 baud. Cable MUST be 4-pole/TRRS type to support a SVS connected to the HD-15 port. A standard 3-pole/TRS/Stereo aux cable is compatible as well however will not support auto-profiles from a connected SVS. The additional pole is required to pass serial from the SVS to the DonutShop Deluxe at its slower 9600 baud rate. |
 
 | Baud Rate | Notes |
 | --------- | ------- |
-| 2,000,000 | translates to about 90KB/s upload and 180KB/s download speeds. Uploads via HD-15 serial are only reliable when used in "ACK" mode which drops the throughput compared to usb-c serial. |
-| 1,000,000 | 75KB/s upload and 90KB/s download |
+| 2,000,000 | Translates to about 90KB/s upload and 180KB/s download speeds. Uploads via HD-15 serial are only reliable when used in "ACK" mode which drops the throughput compared to usb-c serial. |
+| 1,000,000 | 75KB/s upload and 90KB/s download. |
+| < 1,000,000 | Various lower baud rates are supported but shouldn't be required. If you are having issues, the culprit is usually the aux cable itself and/or length. |
 
 <br>
 
@@ -292,15 +293,21 @@ is DonutShop enhanced with...
 | Extron CrossPoint Plus, MVX, etc | yes, confirmed by other users | Auto-switching can be enabled for switches that supports DSVP and are RGBS/HDMI/DVI signal types. By default, works with Presets as shown in the Note above. |
 | Extron CrossPoint E-series  | yes, works with Presets and Input changes | Must set ExtronVideoOutputPortSW1 / SW2 variable to output connected to RT4K |
 
-### Optional Adapters
+### Setup Instructions
+1 - Make sure **"Auto Load SVS"** is **"On"** under the RetroTink Profiles menu.  
+2 - Create/copy/save SVS profiles on the SD card in the /profile/SVS/ directory.<br>
+3 - Connect your Switch with one of the adapters shown below to **Port 1** and/or **Port 2**
+ - Port 1 SVS profile naming: **S1_whatever.rt6 , S2_anything.rt6**, etc for however many inputs your Switch supports.
+ - Port 2 SVS profile naming: **S101_anything.rt6 , S102_whatever.rt6**, etc for however many inputs your Switch supports.
+ - Use a **.rt4** extension instead for the RetroTink4K.<br>
+
+In summary, the RetroTink checks the **/profile/SVS/** subfolder for profiles named: **S\<input number>_\<user defined>.rt6** for the 6X and **.rt4** for the RT4K. If there’s more than one profile that fits the pattern, the first match is used.
+
+### RS-232 Adapters
 <p align="left"><img src="./images/DSD_adapters.JPG" width="850" alt=""></p>
 
 - [TESmart](https://github.com/svirant/DonutDongle/tree/main/Accessories)
 - [MT-VIKI / DB-9 / Extron](https://github.com/svirant/DonutDongle/tree/main/Accessories)
-
-**Requirements**
-- Make sure **"Auto Load SVS"** is **"On"** under the RetroTink Profiles menu.  
-- The RetroTink checks the **/profile/SVS** subfolder for profiles and need to be named: **S\<input number>_\<user defined>.rt6** for 6X and **rt4** for RT4K.  For example, SVS input 1 would look for a profile that is named S1_SNES.rt4.  If there’s more than one profile that fits the pattern, the first match is used.
 
 <br />
 
@@ -381,18 +388,24 @@ There are plenty of options for PCB manufacturing but I prefer [JLCPCB](https://
 
 [<img width="400" src="./images/ibom.png" />](https://svirant.github.io/DonutShop/images/ibom.html)
 
-## PCB
-<img width="400" src="./images/DSD_pcb.png">
+## PCBs
+<p align="left">DonutShop Deluxe<br>
+<img src="./images/DSD_pcb.png" width="400" alt=""></p>
+<p align="left">HD-15 Adapter<br>
+<img src="./images/DSD_HD15-adapter.JPG" width="250" alt=""></p>
+
 
 ## Schematic
 <img width="400" src="./images/DSD_schematic.png">
 
 ## 3D Printed Parts
-[HD-15 / VGA Case](https://github.com/svirant/DonutDongle/blob/main/Adapters/VGA_Passthrough_Split_case.3mf)<br>
+[HD-15 / VGA Adapter](https://github.com/svirant/DonutDongle/blob/main/Adapters/VGA_Passthrough_Split_case.3mf)<br>
 [DonutShop Deluxe](https://github.com/svirant/DonutShop/tree/main/Deluxe/DonutShop_Deluxe.3mf)
 
 
 ## Bill of Materials (BOM)
+
+### DonutShop Deluxe
 
 | **Qty**    | Designation | Part |  Link  |  Notes |
 | ------------- | ------------- |------------- |------------- |------------- |
@@ -406,3 +419,12 @@ There are plenty of options for PCB manufacturing but I prefer [JLCPCB](https://
 | 1  | | 0.5 meter TRRS cable | [AliExpress](https://www.aliexpress.us/item/3256808836326800.html) | Length: 0.5M |
 | 1  | | usb-c cable for power | [AliExpress](https://www.aliexpress.us/item/3256806983355947.html) | |
 | 1  | | (optional) IR Receiver | [AliExpress](https://www.aliexpress.us/item/3256807513488026.html) | |
+
+### HD-15 Adapter
+
+| **Qty**    | Part |  Link  |  Notes |
+| ------------- | ------------- |------------- |------------- |
+| 1 | VGA Male Connector [L717HDE15PD4CH4R-ND] | [Digikey](https://www.digikey.com/en/products/detail/amphenol-cs-commercial-products/L717HDE15PD4CH4R/4886543) | |
+| 1 | VGA Female Connector | [AliExpress](https://www.aliexpress.us/item/3256807197056325.html) | (Color: DB15 3.08) |
+| 1 | PJ-320A 3.5mm 4 Pin DIP | [AliExpress](https://www.aliexpress.us/item/3256802925347427.html) | same one used above |
+| 2 | (optional) #4-40 x 3/4" screw  | [Ebay](https://www.ebay.com/itm/222577369468) | |
