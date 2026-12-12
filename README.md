@@ -247,7 +247,6 @@ is DonutShop enhanced with...
 - Auto-profiles from RS-232 based Switches
 - IR Remote Support
 - Scalable Video Switch (SVS) support
-- USB-C serial support for RetroTink4K Pro/CE
 - Dedicated "Donut device" compatible port
 
 <br>
@@ -265,7 +264,7 @@ is DonutShop enhanced with...
 | ---------- | ------ |
 | **Port 1**  | Dedicated for RS-232 Switches such as MT-VIKI, TESmart, and Extron.  |
 | **Port 2**  | IR Receiver or additional RS-232 Switches selectable via Jumpers.<br>Set both sets of Jumpers to either "SW2" for RS-232 Switch support or "IR" for IR Receiver support. Picture shown above. |
-| **Port 3**  | Dedicated receive only Port for UART / Low voltage serial devices such as all previous Donut devices and Otaku mods. If you were using the previous generation of HD-15/VGA adapter, you must connect those devices here instead. Will relay remote serial commands in addition to SVS profiles to the RetroTink. |
+| **Port 3**  | Dedicated receive only Port for UART / Low voltage serial devices such as all Donut devices and Otaku mods. If you were using the previous generation of HD-15/VGA adapter, you must connect those devices here instead. Will relay remote serial commands in addition to SVS profiles to the RetroTink. |
 | **usb-c** | Power or usb-c serial when combined with an OTG adapter. The later is only supported on RT4K Pro/CE and the preferred way to connect to a RetroTink4K. |
 | **3.5mm&nbsp;TRRS serial output** | Serial output that connects to the HD-15 adapter. Required for the RT6X. Cable length used to connect to the HD-15 adapter **MUST** be 0.5 meters or less to support the fastest speed of 2,000,000 baud. 1 meter cable length has been shown to work at 1,000,000 baud. Cable MUST be 4-pole/TRRS type to support a SVS connected to the HD-15 port. A standard 3-pole/TRS/Stereo aux cable is compatible as well however will not support auto-profiles from a connected SVS. The additional pole is required to pass serial from the SVS to the DonutShop Deluxe at its slower 9600 baud rate. |
 
@@ -276,8 +275,6 @@ is DonutShop enhanced with...
 | <&nbsp;1,000,000 | Various lower baud rates are supported but shouldn't be required. If you are having issues, the culprit is usually the aux cable itself and/or length. |
 
 <br>
-
-
 
 
 ## Supported Switches
@@ -297,9 +294,13 @@ is DonutShop enhanced with...
 1 - Make sure **"Auto Load SVS"** is **"On"** under the RetroTink Profiles menu.  
 2 - Create/copy/save SVS profiles on the SD card in the /profile/SVS/ directory.<br>
 3 - Connect your Switch with one of the adapters shown below to **Port 1** and/or **Port 2**
- - Port 1 SVS profile naming: **S1_whatever.rt6 , S2_anything.rt6**, etc for however many inputs your Switch supports.
- - Port 2 SVS profile naming: **S101_anything.rt6 , S102_whatever.rt6**, etc for however many inputs your Switch supports.
- - Use a **.rt4** extension instead for the RetroTink4K.<br>
+ - Port 1 SVS profiles start at S1: **S1_whatever.rt6 , S2_anything.rt6**, etc for however many inputs your Switch supports.
+ - Port 2 SVS profiles start at S101: **S101_anything.rt6 , S102_whatever.rt6**, etc for however many inputs your Switch supports.
+ - Use a **.rt4** extension instead for the RetroTink4K.
+
+4 - Settings → Profile Rules → *Switch Offset* allows you to change the number that Port 1 and 2 SVS profiles start at so it doesn't overlap/conflict with the SVS or other Donut devices.
+ - "Switch Offset = 300" adds 300 which results in Port 1 starting at S301, and Port 2 starting at S401.
+<br>
 
 In summary, the RetroTink checks the **/profile/SVS/** subfolder for profiles named: **S\<input number>_\<user defined>.rt6** for the 6X and **.rt4** for the RT4K. If there’s more than one profile that fits the pattern, the first match is used.
 
@@ -322,15 +323,15 @@ When using the optional IR Receiver, the IR reception of the RetroTink can be be
 
  - AUX8 pressed twice, manually enter a SVS profile to load with the profile buttons using 1 - 9 and 10,11,12 buttons for 0. Must use 3 digits. Ex: 001 = 1, 010 = 10, etc
 
- - AUX8 pressed 3x will perform the standard AUX8 action
-
  - AUX5 will load the previous profile. Repeated presses will switch back/forth the last 2 profiles. Great for A/B comparisons. Configurable in Settings → IR Remote Mapping.
  
- - SAFE button once + AUX5 takes an input source screenshot. (small file)
+ - SAFE button + AUX5 takes an input source screenshot. (small file)
  
- - SAFE button once + AUX6 takes an output scaled screenshot. (large file)
+ - SAFE button + AUX6 takes an output scaled screenshot. (large file)
+
+ - SAFE button + AUX5, AUX6, AUX7, AUX8 actions can be customized in Settings → IR Remote Mapping.
  
- - MT-ViKI 8 Port HDMI switch's inputs can be changed. Enabled in Settings → IR Receiver Options.
+ - MT-VIKI 8 Port HDMI switch's inputs can be changed. Enabled in Settings → IR Receiver Options.
     - AUX7 + button 1-8 for inputs 1-8 on Port1 (SVS profiles 1 - 8)
     - AUX8 + button 1-8 for inputs 1-8 on Port2 (SVS profiles 101 - 108)
 
@@ -372,14 +373,14 @@ Follow the [guide above](https://github.com/svirant/DonutShop/#flashing) for the
 ## Ordering PCBs
 PCBs for this project:
  - [DonutShop Deluxe](https://github.com/svirant/DonutShop/tree/main/Deluxe/DonutShop_Deluxe_gerber.zip)
- - [HD-15 Adapter](https://github.com/svirant/DonutShop/tree/main/Deluxe/HD15_TRRS_Passthrough.zip)
+ - [HD-15 Adapter](https://github.com/svirant/DonutShop/tree/main/Deluxe/HD15_TRRS_Passthrough_gerber.zip)
 - (Optional) [TESmart](https://github.com/svirant/DonutDongle/tree/main/Accessories)
 - (Optional) [MT-VIKI / Extron / DB9](https://github.com/svirant/DonutDongle/tree/main/Accessories)
  
 There are plenty of options for PCB manufacturing but I prefer [JLCPCB](https://jlcpcb.com) (No affiliation). Using the gerber (.zip) files provided, it's easy to place an order. Below are some tips/guidelines:
 - 1.6mm Thickness
-- For Surface Finish, "HASL(with lead)" is fine.
-- 4 Layer PCBs are the same cost as 2 Layer for the HD15 Adapter. Because of that, the inner 2 layers are being used as ground planes for better EMI protection.
+- For Surface Finish, "HASL(with lead)" is preferred for cost & solderability.
+- 4 Layer PCBs are the same cost as 2 Layer for the HD-15 Adapter. Because of that, the inner 2 layers are being used as ground planes for better EMI protection.
 - All remaining default options should be fine.
 
 ## Assembly
