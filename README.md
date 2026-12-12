@@ -1,4 +1,4 @@
-# DonutShop
+# DonutShop / [Deluxe](#donutshop-deluxe)
 is an ESP32-S3 + OTG adapter that allows you to manage your RetroTink 4K/CE over WiFi. Other features include TV Control, gameID based profiles over http or HDMI metadata.<br />
 
 <p align="center"><img width="850" src="./images/3.JPG"></p>
