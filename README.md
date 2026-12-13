@@ -295,7 +295,7 @@ is DonutShop enhanced with...
 | Extron CrossPoint Plus, MVX, etc | yes, confirmed by other users | Auto-switching can be enabled for switches that supports DSVP and are RGBS/HDMI/DVI signal types. By default, works with Presets as shown in the Note above. |
 | Extron CrossPoint E-series  | yes, works with Presets and Input changes | Must set ExtronVideoOutputPortSW1 / SW2 variable to output connected to RT4K |
 
-### Setup Instructions
+### Switch Setup Instructions
 1 - Make sure **"Auto Load SVS"** is **"On"** under the RetroTink Profiles menu.  
 2 - Create/copy/save SVS profiles on the SD card in the /profile/SVS/ directory.<br>
 3 - Connect your Switch with one of the adapters shown below to **Port 1** and/or **Port 2**
@@ -376,7 +376,35 @@ When using the optional IR Receiver, the IR reception of the RetroTink can be be
 <br>
 
 ## Flashing DonutShop Deluxe
-Follow the [guide above](https://github.com/svirant/DonutShop/#flashing) for the standard DonutShop procedure. There will be a "DonutShop Deluxe" checkbox below the XIAO ESP32S3 option.
+Follow the [guide above](https://github.com/svirant/DonutShop/#flashing) for the standard DonutShop procedure. There will be a "DonutShop Deluxe" checkbox below the XIAO ESP32S3 option. RT6X specific setup instructions below.
+
+### RT6X Setup (HD-15 Serial specific)
+
+0. Recommended to be on at least RT6X Experimental firmware 1.80 or newer to support faster transfers.
+
+1. Connect DonutShop Deluxe to the HD-15 adapter with the included TRRS cable as shown in the pictures above.
+
+2. Upon connecting the usb-c power cable, DonutShop should successfully boot and leave you with an ORANGE led.
+
+3. With your computer or smartphone, join the broadcasted ```DonutShop_Setup``` WiFi to connect it to your home network.
+    - You can now also change the default "donutshop" hostname.
+    - ONLY "a-z", "0-9", and "-" (hyphen) characters are allowed.
+    - mDNS will broadcast *hostname*.local automatically as a bonus.
+
+4. Follow the instructions listed and once complete, manually reset DonutShop Deluxe by reconnecting the usb-c power and ORANGE led activity should indicate it's connected.
+
+5. You should now be able to visit http://donutshop.local to confirm connectivity.
+    - If .local mDNS resolution does not work on your Network, check your DHCP server to find the FQDN or IP assigned.
+    - Usually http://donutshop/ or http://IP-ADDRESS/ will work as well.
+    - DonutShop only sets the hostname. Your Router/DHCP/DNS server is responsible for any suffix added. ex: donutshop.lan
+
+6. From the Top Bar of WebCtl, change the default baud rate of "9600" to "2M" for the best experience.
+<p align="center"><img src="./images/baud_select2M.JPG" width="250" alt=""></p>
+ 
+7. For all updates you can visit the "Firmware Update" section in Settings to "Check for Updates" and auto update to the latest.
+8. There is also a manual update section where you can apply any version's _update .bin file. Updating manually with the _full version will not work.
+
+
 
 ## Ordering PCBs
 PCBs for this project:
