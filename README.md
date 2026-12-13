@@ -254,8 +254,13 @@ is DonutShop enhanced with...
 <p align="left"><img src="./images/DSD1b.JPG" width="850" alt=""></p>
 <p align="left"><img src="./images/DSD2.JPG" width="850" alt=""></p>
 <p align="left"><img src="./images/DSD3.JPG" width="850" alt=""></p>
+<p align="left"><img src="./images/DSD6.JPG" width="850" alt=""></p>
+<p align="left"><img src="./images/DSD5.JPG" width="850" alt=""></p>
 <p align="left"><img src="./images/DSD4b.JPG" width="850" alt=""></p>
 <br>
+
+> [!TIP]
+> If DIY is not your thing. I will have assembled versions available in my [Ko-fi](https://ko-fi.com/donutswdad/shop) shop.
 
 ## Layout
 <p align="left"><img src="./images/DSD_layout.JPG" width="850" alt=""></p>
@@ -304,13 +309,16 @@ is DonutShop enhanced with...
 
 In summary, the RetroTink checks the **/profile/SVS/** subfolder for profiles named: **S\<input number>_\<user defined>.rt6** for the 6X and **.rt4** for the RT4K. If there’s more than one profile that fits the pattern, the first match is used.
 
-### RS-232 Adapters
+### RS-232 Switch Adapters
 <p align="left"><img src="./images/DSD_adapters.JPG" width="850" alt=""></p>
 
 - [TESmart](https://github.com/svirant/DonutDongle/tree/main/Accessories)
 - [MT-VIKI / DB-9 / Extron](https://github.com/svirant/DonutDongle/tree/main/Accessories)
 
 <br />
+
+### IR Receiver
+<p align="left"><img src="./images/DSD_IR.JPG" width="850" alt=""></p>
 
 ## IR Remote Control
 When using the optional IR Receiver, the IR reception of the RetroTink can be been greatly enhanced. You can think of it as an IR repeater, but instead talks to the RetroTink via Serial for solid communication. Since DonutShop Deluxe is in the middle, other features can be added such as:
