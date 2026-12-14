@@ -268,7 +268,7 @@ is DonutShop enhanced with...
 | Port    | Notes |
 | ---------- | ------ |
 | **Port 1**  | Dedicated for RS-232 Switches such as MT-VIKI, TESmart, and Extron.  |
-| **Port 2**  | IR Receiver or additional RS-232 Switches selectable via Jumpers.<br>Set both sets of Jumpers to either "SW2" for RS-232 Switch support or "IR" for IR Receiver support. Picture shown above. |
+| **Port 2**  | IR Receiver or additional RS-232 Switches selectable via Jumpers.<br>Set both sets of Jumpers to either "SW2" for RS-232 Switch support or "IR" for IR Receiver support. Picture shown above.<br>You must also enable "Remote Support" under Settings → IR Receiver Options |
 | **Port 3**  | Dedicated receive only Port for UART / Low voltage serial devices such as all Donut devices and Otaku mods. If you were using the previous generation of HD-15/VGA adapter, you must connect those devices here instead. Will relay remote serial commands in addition to SVS profiles to the RetroTink. |
 | **usb-c** | Power or usb-c serial when combined with an OTG adapter. The later is only supported on RT4K Pro/CE and the preferred way to connect to a RetroTink4K. |
 | **3.5mm&nbsp;TRRS serial output** | Serial output that connects to the HD-15 adapter. Required for the RT6X. Cable length used to connect to the HD-15 adapter **MUST** be 0.5 meters or less to support the fastest speed of 2,000,000 baud. 1 meter cable length has been shown to work at 1,000,000 baud. Cable MUST be 4-pole/TRRS type to support a SVS connected to the HD-15 port. A standard 3-pole/TRS/Stereo aux cable is compatible as well however will not support auto-profiles from a connected SVS. The additional pole is required to pass serial from the SVS to the DonutShop Deluxe at its slower 9600 baud rate. |
@@ -318,6 +318,7 @@ In summary, the RetroTink checks the **/profile/SVS/** subfolder for profiles na
 <br />
 
 ### IR Receiver
+Connects to Port 2 with both Jumpers set to "IR". You must also enable "Remote Support" under Settings → IR Receiver Options
 <p align="left"><img src="./images/DSD_IR.JPG" width="850" alt=""></p>
 
 ## IR Remote Control
